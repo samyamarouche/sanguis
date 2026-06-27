@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanguis — Partie</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="/lobby.html">← Salon</a>
+      <span id="game-info" class="muted"></span>
+    </nav>
+
+    <div id="status-bar" class="card row"></div>
+
+    <div class="grid grid-2">
+      <div>
+        <div class="card" id="my-panel">
+          <h2>Moi — <span id="my-name"></span></h2>
+          <p>Sang: <strong id="my-blood">0</strong> | Invocation: <strong id="my-inv">0</strong>/15 <span id="inv-lock-banner" class="muted"></span></p>
+          <p id="my-grimoire" class="muted"></p>
+          <h3>Armée</h3>
+          <div id="my-army" class="grid grid-3"></div>
+          <h3>Invocations complétées</h3>
+          <div id="my-invocations"></div>
+        </div>
+
+        <div class="card">
+          <h3>Actions</h3>
+          <div id="actions" class="row"></div>
+          <p id="dice-result" class="muted"></p>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>Fosse (4 Sang/recrutement)</h3>
+          <div id="pit" class="grid grid-3"></div>
+        </div>
+
+        <div class="card">
+          <h3>Rituel — recette</h3>
+          <select id="ritual-select"><option value="">— Choisir —</option></select>
+          <p id="ritual-empty" class="muted hidden">Aucun rituel possible (armée insuffisante ou seuil 15 pts atteint)</p>
+          <p id="ritual-help" class="muted"></p>
+          <p id="ritual-error" class="error hidden"></p>
+          <button id="btn-ritual" disabled>Effectuer rituel</button>
+        </div>
+
+        <div class="card">
+          <h3>Adversaires</h3>
+          <div id="opponents"></div>
+        </div>
+
+        <div class="card">
+          <h3>Journal</h3>
+          <div id="log" class="log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="victory-overlay" class="overlay hidden">
+    <div class="card">
+      <h2 id="victory-text"></h2>
+      <button onclick="location.href='/index.html'">Retour accueil</button>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ws.js"></script>
+  <script src="/js/game.js"></script>
+</body>
+</html>

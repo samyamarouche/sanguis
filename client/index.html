@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanguis — Accueil</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="container">
+    <h1>SANGUIS</h1>
+    <p class="muted">Prototype jouable — ROSA</p>
+
+    <nav class="nav">
+      <a href="/collection.html">Collection</a>
+    </nav>
+
+    <div id="logged-in" class="hidden">
+      <div class="card">
+        <p>Bienvenue, <strong id="user-name"></strong> — <span id="user-gems"></span> gemmes</p>
+        <div class="row">
+          <a href="/lobby.html"><button>Multijoueur</button></a>
+          <button class="secondary" onclick="API.logout()">Déconnexion</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="auth-forms" class="grid grid-2">
+      <div class="card">
+        <h2>Connexion</h2>
+        <form id="login-form">
+          <input name="username" placeholder="Identifiant" required><br>
+          <input name="password" type="password" placeholder="Mot de passe" required><br>
+          <button type="submit">Se connecter</button>
+        </form>
+        <p class="error" id="login-error"></p>
+      </div>
+      <div class="card">
+        <h2>Inscription</h2>
+        <form id="register-form">
+          <input name="username" placeholder="Identifiant" required><br>
+          <input name="display_name" placeholder="Pseudo" required><br>
+          <input name="password" type="password" placeholder="Mot de passe (8+)" required><br>
+          <button type="submit">S'inscrire</button>
+        </form>
+        <p class="error" id="register-error"></p>
+      </div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script>
+    async function init() {
+      if (API.token) {
+        try {
+          const user = await API.me();
+          showLoggedIn(user);
+        } catch {
+          API.logout();
+        }
+      }
+    }
+
+    function showLoggedIn(user) {
+      document.getElementById('auth-forms').classList.add('hidden');
+      document.getElementById('logged-in').classList.remove('hidden');
+      document.getElementById('user-name').textContent = user.display_name;
+      document.getElementById('user-gems').textContent = user.gems;
+    }
+
+    document.getElementById('login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      try {
+        const data = await API.login(fd.get('username'), fd.get('password'));
+        showLoggedIn(data.user);
+      } catch (err) {
+        document.getElementById('login-error').textContent = err.message;
+      }
+    };
+
+    document.getElementById('register-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      try {
+        const data = await API.register(fd.get('username'), fd.get('password'), fd.get('display_name'));
+        showLoggedIn(data.user);
+      } catch (err) {
+        document.getElementById('register-error').textContent = err.message;
+      }
+    };
+
+    init();
+  </script>
+</body>
+</html>

@@ -433,7 +433,7 @@ rosa/
 
 | Variable | Défaut | Description |
 |---|---|---|
-| `ROSA_HOST_PORT` | `9010` | Port du serveur |
+| `ROSA_HOST_PORT` | `9020` | Port du serveur |
 | `JWT_SECRET` | *(à changer)* | Secret JWT |
 | `DATABASE_PATH` | `/app/data/rosa.db` | SQLite |
 | `WIN_REWARD_GEMS` | `150` | Gemmes au vainqueur |

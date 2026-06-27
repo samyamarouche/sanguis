@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${ROSA_HOST_PORT:-9020}:9020"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./rosa_engine:/app/rosa_engine
+      - ./server:/app/server
+      - ./client:/app/client
+      - ./tests:/app/tests
+    command: uvicorn server.main:app --host 0.0.0.0 --port 9020 --reload
+    restart: unless-stopped

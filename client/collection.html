@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanguis — Collection</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="/index.html">← Accueil</a>
+    </nav>
+    <h1>Collection</h1>
+    <p>Gemmes: <strong id="gems">0</strong> — <button id="btn-pull">Booster (60)</button></p>
+    <p id="pull-result" class="success"></p>
+    <div id="cards" class="grid grid-3"></div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script>
+    if (!API.token) location.href = '/index.html';
+
+    async function load() {
+      const data = await API.request('/api/collection');
+      document.getElementById('gems').textContent = data.gems;
+      const el = document.getElementById('cards');
+      el.innerHTML = data.cards.map(c => `
+        <div class="card ${c.owned ? 'owned' : 'not-owned'}">
+          <span class="badge">${c.rarity}</span>
+          <strong>${c.name}</strong><br>
+          <span class="muted">${c.id} — ${c.category}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('btn-pull').onclick = async () => {
+      try {
+        const data = await API.request('/api/gacha/pull', { method: 'POST' });
+        document.getElementById('pull-result').textContent =
+          `${data.card.name}${data.duplicate ? ' (doublon)' : ''} — ${data.gems} gemmes`;
+        load();
+      } catch (e) {
+        alert(e.message);
+      }
+    };
+
+    load();
+  </script>
+</body>
+</html>

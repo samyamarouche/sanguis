@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanguis — Salon</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="/index.html">← Accueil</a>
+    </nav>
+    <h1>Salon multijoueur</h1>
+    <p id="status" class="muted">Connexion...</p>
+
+    <div id="lobby-actions" class="hidden">
+      <div class="card row">
+        <button id="btn-create">Créer une salle</button>
+        <input id="join-code" placeholder="ROSA-XXXX" maxlength="9">
+        <button id="btn-join" class="secondary">Rejoindre</button>
+      </div>
+    </div>
+
+    <div id="lobby-room" class="hidden">
+      <div class="card">
+        <h2>Salle <span id="room-code"></span></h2>
+        <p class="muted">Partagez ce code pour inviter des joueurs</p>
+        <ul id="player-list"></ul>
+        <div class="row">
+          <button id="btn-start" class="hidden">Lancer la partie</button>
+          <button id="btn-leave" class="secondary">Quitter</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="error" id="error"></p>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/ws.js"></script>
+  <script>
+    if (!API.token) location.href = '/index.html';
+
+    let isHost = false;
+
+    gameSocket.on('ROOM_CREATED', onRoom);
+    gameSocket.on('ROOM_JOINED', onRoom);
+    gameSocket.on('LOBBY_UPDATE', (msg) => updateLobby(msg.lobby));
+    gameSocket.on('GAME_STARTED', (msg) => {
+      sessionStorage.setItem('sanguis_game', JSON.stringify(msg));
+      location.href = '/game.html';
+    });
+    gameSocket.on('ERROR', (msg) => {
+      document.getElementById('error').textContent = msg.message || msg.code;
+    });
+    gameSocket.on('close', () => {
+      document.getElementById('status').textContent = 'Déconnecté — rechargez la page';
+    });
+
+    function onRoom(msg) {
+      document.getElementById('lobby-actions').classList.add('hidden');
+      document.getElementById('lobby-room').classList.remove('hidden');
+      updateLobby(msg.lobby);
+    }
+
+    function updateLobby(lobby) {
+      document.getElementById('room-code').textContent = lobby.code;
+      const me = API.user;
+      const list = document.getElementById('player-list');
+      list.innerHTML = '';
+      isHost = lobby.players.some(
+        (p) => p.is_host && p.username === me?.username
+      );
+      lobby.players.forEach((p) => {
+        const li = document.createElement('li');
+        li.textContent = p.display_name + (p.is_host ? ' (hôte)' : '');
+        list.appendChild(li);
+      });
+      const canStart = isHost && lobby.players.length >= 2;
+      const btnStart = document.getElementById('btn-start');
+      btnStart.classList.toggle('hidden', !canStart);
+      btnStart.disabled = !canStart;
+      document.getElementById('status').textContent =
+        `${lobby.players.length}/${lobby.max_players} joueurs` +
+        (isHost && lobby.players.length < 2 ? ' — en attente d\'un adversaire' : '');
+    }
+
+    document.getElementById('btn-create').onclick = () => gameSocket.createRoom(4);
+    document.getElementById('btn-join').onclick = () => {
+      const code = document.getElementById('join-code').value.trim();
+      if (code) gameSocket.joinRoom(code);
+    };
+    document.getElementById('btn-start').onclick = () => gameSocket.startGame();
+    document.getElementById('btn-leave').onclick = () => {
+      gameSocket.leaveRoom();
+      location.href = '/index.html';
+    };
+
+    gameSocket.connect(() => {
+      document.getElementById('status').textContent = 'Connecté';
+      document.getElementById('lobby-actions').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
