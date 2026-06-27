@@ -1,6 +1,8 @@
 # ROSA — Catalogue Complet des Cartes
 
 > **Règle de puissance** : plus la valeur déclencheur s'éloigne de 7 (vers 2 ou vers 12), plus l'effet est puissant. La valeur 7 est la plus fréquente (~16,7 % de probabilité), la valeur 2 ou 12 est la plus rare (~2,8 %). Les monstres issus d'une **Fusion** font exception : leur effet est fixe et puissant indépendamment du déclencheur.
+>
+> **Rareté (Commun / Rare / Épique)** : ne modifie pas la fréquence d'apparition dans la Fosse — tous les monstres se recrutent au même tarif. La rareté indique le **palier de puissance** : un Commun se déclenche sur des valeurs proches de 7 (+1 à +2 Sang), un Rare exige des valeurs plus éloignées (+3 à +5 Sang ou synergies), un Épique ne s'active que sur les extrêmes (+5 à +8 Sang ou effets majeurs).
 
 ---
 
@@ -19,18 +21,41 @@
 
 ---
 
+## 0. Tableau de probabilités
+
+Valeur d'un seul dé :
+- 1 : 1/6
+- 2 : 1/6
+- 3 : 1/6
+- 4 : 1/6
+- 5 : 1/6
+- 6 : 1/6
+
+Valeur de 2 dés :
+- 2 : 1/36
+- 3 : 2/36
+- 4 : 3/36
+- 5 : 4/36
+- 6 : 5/36
+- 7 : 6/36
+- 8 : 5/36
+- 9 : 4/36
+- 10 : 3/36
+- 11 : 2/36
+- 12 : 1/36
+
 ## 1. Grimoires
 
 Un Grimoire est attribué aléatoirement à chaque Invocateur en début de partie. Il reste actif toute la partie et ne peut pas être remplacé. Son archétype affilié amplifie certains effets lorsque des monstres du même type sont en jeu.
 
-| ID | Nom | Archétype | Déclencheur | Effet | Bonus si ≥ 3 monstres affiliés |
-|---|---|---|---|---|---|
-| G-01 | Grimoire de l'Abîsse | Démon | Sur 10 | +3 Sang | +1 Sang supplémentaire |
-| G-02 | Grimoire Céleste | Ange | Sur 6 | +2 Sang | +1 Sang par Ange recruté |
-| G-03 | Grimoire des Runes | Dragon | Sur 7 | +2 Sang | Activer les effets des autres Grimoires une fois |
-| G-04 | Grimoire de la Vermine | Gobelin | Sur 5 | +1 Sang par Gobelin recruté | Fosse +1 slot temporaire |
-| G-05 | Grimoire Osseux | Mort-Vivant | Sur 4 | +2 Sang par monstre sacrifié ce tour | Résurrection d'un monstre gratuite |
-| G-06 | Grimoire Primordial | Élémentaire | Sur pair | +2 Sang | Sur impair : +1 Sang en plus |
+| ID | Nom | Archétype | Déclencheur | Effet |
+|---|---|---|---|---|
+| G-01 | Grimoire de l'Abîsse | Démon | Sur 6 ou 8 | +1 Sang |
+| G-02 | Grimoire Céleste | Ange | Sur 9, 10, 11 ou 12 | +1 Sang |
+| G-03 | Grimoire des Runes | Dragon | Sur 2, 3, 4 ou 5 | +1 Sang |
+| G-04 | Grimoire de la Vermine | Gobelin | Sur 5 ou 7 | +1 Sang |
+| G-05 | Grimoire Osseux | Mort-Vivant | Sur 7 ou 9 | +1 Sang |
+| G-06 | Grimoire Primordial | Élémentaire | Sur 3, 7 ou 11 | +1 Sang |
 
 ---
 
@@ -44,29 +69,30 @@ Les Démons sont puissants sur les lancers élevés. Ils peuvent voler du Sang o
 |---|---|---|---|---|
 | MD-01 | Diablotin Fougueux | Commun | Sur 7 | +1 Sang |
 | MD-02 | Spectre Agressif | Commun | Sur 8 | +2 Sang |
-| MD-03 | Larve Corrompue | Commun | Sur 6 | +1 Sang |
-| MD-04 | Ombre Hurlante | Commun | Sur 9 | +2 Sang |
+| MD-03 | Larve Corrompue | Commun | Sur 9 et 12 | +2 Sang |
+| MD-04 | Ombre Hurlante | Commun | Sur 10 et 11 | +2 Sang |
 
 ### Rares
 
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
-| MD-05 | Diable Enragé | Rare | Sur 10 | +4 Sang |
-| MD-06 | Succube Sombre | Rare | Sur 9 | +2 Sang par Démon recruté |
-| MD-07 | Prince Cornu | Rare | Sur 11 | +5 Sang |
-| MD-08 | Démon Enchaîné | Rare | Sur 3 | +2 Sang ; si seul Démon : +4 Sang |
-| MD-09 | Flamme Maudite | Rare | Sur 10 ou 11 | +3 Sang |
-| MD-10 | Envoyé du Chaos | Rare | Sur 8 | Vole 2 Sang à l'adversaire le plus riche |
+| MD-05 | Diable Enragé | Rare | Sur 11 | +4 Sang |
+| MD-06 | Succube Sombre | Rare | Sur 9 | +1 Sang par Démon recruté |
+| MD-07 | Prince Cornu | Rare | Sur 12 | +5 Sang |
+| MD-08 | Démon Enchaîné | Rare | Sur 11 | +3 Sang ; si seul Démon : +10 Sang |
+| MD-09 | Flamme Maudite | Rare | Sur 10 | +3 Sang |
+| MD-10 | Envoyé du Chaos | Rare | Sur 8 | Vole 1 Sang à un adversaire |
 
 ### Épiques
 
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
-| MD-11 | Archidémon Sanglant | Épique | Sur 11 | +6 Sang |
-| MD-12 | Seigneur des Abysses | Épique | Sur 12 | +8 Sang |
-| MD-13 | Dévoreur d'Âmes | Épique | Sur 10 | +3 Sang ; détruit un monstre adverse (adversaire de son choix perd 1 monstre) |
-| MD-14 | Tormenteur Éternel | Épique | Sur 2 | +7 Sang + vole 2 Sang |
+| MD-11 | Archidémon Sanglant | Épique | Sur 13 | active tous les Démons |
+| MD-12 | Seigneur des Abysses | Épique | Sur 11 | vole 3 Sang |
+| MD-13 | Dévoreur d'Âmes | Épique | Sur 12 | +3 Sang ; détruit un monstre adverse |
+| MD-14 | Tormenteur Éternel | Épique | Sur 2 | +4 Sang + vole 2 Sang |
 
+13 n'est pas une erreur, une carte pourra augmenter les valeurs de dés de 1
 ---
 
 ## 3. Monstres — Ange
@@ -77,21 +103,21 @@ Les Anges offrent des gains réguliers sur les valeurs médianes. Ils synergisen
 
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
-| MA-01 | Acolyte Ailé | Commun | Sur 7 | +2 Sang |
-| MA-02 | Séraphin Novice | Commun | Sur 6 | +1 Sang |
-| MA-03 | Gardien des Ailes | Commun | Sur 8 | +2 Sang |
-| MA-04 | Messager Divin | Commun | Sur 5 | +1 Sang |
+| MA-01 | Acolyte Ailé | Commun | Sur 7 | +1 Sang |
+| MA-02 | Séraphin Novice | Commun | Sur 6 et 2 | +1 Sang |
+| MA-03 | Gardien des Ailes | Commun | Sur 3 et 5 | +1 Sang |
+| MA-04 | Messager Divin | Commun | Sur 6 | +2 Sang |
 
 ### Rares
 
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
-| MA-05 | Séraphin Gardien | Rare | Sur 7 | +3 Sang |
-| MA-06 | Chérubin Béni | Rare | Sur 6 | +2 Sang ; sur 8 : active les effets des autres Anges |
-| MA-07 | Archange de Lumière | Rare | Sur 5 | +2 Sang par Ange recruté |
-| MA-08 | Paladin Céleste | Rare | Sur 9 | +4 Sang |
-| MA-09 | Émissaire du Ciel | Rare | Sur 4 | +3 Sang + ressuscite un Ange sacrifié |
-| MA-10 | Trompette de Gloire | Rare | Sur 8 | +1 Sang par monstre recruté (tous archétypes) |
+| MA-05 | Séraphin Gardien | Rare | Sur 4 | +3 Sang |
+| MA-06 | Chérubin Béni | Rare | Sur 4 | +2 Sang ; Active les effets d'un autre Ange
+| MA-07 | Archange de Lumière | Rare | Sur 4 | +1 Sang par Ange recruté |
+| MA-08 | Paladin Céleste | Rare | Sur 2 | +5 Sang |
+| MA-09 | Émissaire du Ciel | Rare | Sur 4 | ressuscite un Ange sacrifié |
+| MA-10 | Trompette de Gloire | Rare | Sur 7 | Imunise au vol de Sang |
 
 ### Épiques
 
@@ -114,28 +140,28 @@ Les Gobelins sont nombreux et petits mais redoutables en masse. Leurs effets mul
 |---|---|---|---|---|
 | MG-01 | Gobelin Glouton | Commun | Sur 7 | +1 Sang |
 | MG-02 | Gobelin Farceur | Commun | Sur 6 | +1 Sang |
-| MG-03 | Gobelin Frondeur | Commun | Sur 8 | +1 Sang |
-| MG-04 | Gobelin Grincheux | Commun | Sur 5 | +1 Sang |
+| MG-03 | Gobelin Frondeur | Commun | Sur 8 | +2 Sang |
+| MG-04 | Gobelin Grincheux | Commun | Sur 5 et 6 | +1 Sang |
 
 ### Rares
 
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
 | MG-05 | Gobelin Pillard | Rare | Sur 5 | +1 Sang par Gobelin recruté |
-| MG-06 | Gobelin Saboteur | Rare | Sur 3 | +2 Sang ; sur 11 : vole 1 Sang à un adversaire |
+| MG-06 | Gobelin Saboteur | Rare | Sur 4 | +3 Sang ; vole 1 Sang à un adversaire |
 | MG-07 | Gobelin Chasseur | Rare | Sur 9 | +3 Sang |
 | MG-08 | Gobelin Alchimiste | Rare | Sur 4 | +2 Sang ; permet de recruter le prochain monstre à −1 Sang |
 | MG-09 | Chef de Tribu | Rare | Sur 6 | +1 Sang par Gobelin recruté (max +4) |
-| MG-10 | Gobelin Kamikaze | Rare | Sur 10 | +5 Sang ; se sacrifie après activation |
+| MG-10 | Gobelin Kamikaze | Rare | Sur 11 | +4 Sang ; se sacrifie après activation |
 
 ### Épiques
 
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
-| MG-11 | Grand Chaman Gobelin | Épique | Sur 11 | +4 Sang + active tous les Gobelins ce tour sans déclencheur |
-| MG-12 | Roi des Gobelins | Épique | Sur 2 | +6 Sang + recruter un Gobelin gratuit depuis la Fosse |
+| MG-11 | Grand Chaman Gobelin | Épique | Sur 11 | +4 Sang ; active tous les Gobelins ce tour sans déclencheur |
+| MG-12 | Roi des Gobelins | Épique | Sur 2 | +6 Sang ; recrute un Gobelin gratuit depuis la Fosse |
 | MG-13 | Détonateur Vert | Épique | Sur 12 | +7 Sang ; chaque Gobelin sacrifié ce tour rapporte +2 Sang |
-| MG-14 | Pillard Légendaire | Épique | Sur 3 | +3 Sang par Gobelin recruté |
+| MG-14 | Pillard Légendaire | Épique | Sur 12 | +5 Sang ; +1 Sang par Gobelin recruté |
 
 ---
 
@@ -148,8 +174,8 @@ Les Dragons sont rares mais dévastateurs. Leurs effets se déclenchent sur des 
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
 | MDR-01 | Dragonnet des Cendres | Commun | Sur 8 | +2 Sang |
-| MDR-02 | Serpent Ailé | Commun | Sur 7 | +2 Sang |
-| MDR-03 | Écaille de Braise | Commun | Sur 9 | +2 Sang |
+| MDR-02 | Serpent Ailé | Commun | Sur 7 | +1 Sang |
+| MDR-03 | Écaille de Braise | Commun | Sur 9 et 12 | +2 Sang |
 | MDR-04 | Wyvern Juvénile | Commun | Sur 6 | +1 Sang |
 
 ### Rares
@@ -160,8 +186,8 @@ Les Dragons sont rares mais dévastateurs. Leurs effets se déclenchent sur des 
 | MDR-06 | Drake des Cendres | Rare | Sur 2 | +5 Sang |
 | MDR-07 | Drake Givre | Rare | Sur 11 | +5 Sang |
 | MDR-08 | Dragon de Forge | Rare | Sur 3 | +4 Sang |
-| MDR-09 | Inferna | Rare | Sur 10 | +4 Sang ; vole 1 Sang à chaque adversaire |
-| MDR-10 | Croc d'Obsidienne | Rare | Sur 4 | +3 Sang par Dragon recruté |
+| MDR-09 | Inferna | Rare | Sur 11 | +4 Sang ; vole 1 Sang à chaque adversaire |
+| MDR-10 | Croc d'Obsidienne | Rare | Sur 4 | +2 Sang par Dragon recruté |
 
 ### Épiques
 
@@ -170,7 +196,7 @@ Les Dragons sont rares mais dévastateurs. Leurs effets se déclenchent sur des 
 | MDR-11 | Ancien Dragon Rouge | Épique | Sur 12 | +9 Sang |
 | MDR-12 | Dragon Cosmique | Épique | Sur 2 | +9 Sang |
 | MDR-13 | Seigneur des Cieux | Épique | Sur 11 ou 3 | +6 Sang |
-| MDR-14 | Drakéon Abyssal | Épique | Sur 10 | +5 Sang ; activer une Grande Invocation sans payer son coût d'invocation une fois |
+| MDR-14 | Drakéon Abyssal | Épique | Sur 2 ou 12 | +7 Sang ; activer une Grande Invocation sans payer son coût d'invocation une fois |
 
 ---
 
@@ -192,11 +218,11 @@ Les Mort-Vivants tirent leur force du sacrifice. Plus des monstres meurent, plus
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
 | MMV-05 | Squelette Ancien | Rare | Sur 4 | +2 Sang ; se réactive si un autre monstre est sacrifié |
-| MMV-06 | Liche Vorace | Rare | Sur 8 | +2 Sang par monstre sacrifié ce tour |
+| MMV-06 | Liche Vorace | Rare | Sur 8 | +2 Sang par monstre sacrifié ce tour (max +6) |
 | MMV-07 | Goule Affamée | Rare | Sur 5 | +1 Sang par Mort-Vivant recruté |
 | MMV-08 | Seigneur des Cendres | Rare | Sur 10 | +4 Sang |
 | MMV-09 | Banshee Funèbre | Rare | Sur 3 | +3 Sang ; force l'adversaire à sacrifier 1 de ses monstres |
-| MMV-10 | Nécrophage | Rare | Sur 9 | +2 Sang ; recrute le monstre sacrifié adverse dans votre armée |
+| MMV-10 | Nécrophage | Rare | Sur 9 | +3 Sang ; recrute le monstre sacrifié adverse dans votre armée |
 
 ### Épiques
 
@@ -205,7 +231,7 @@ Les Mort-Vivants tirent leur force du sacrifice. Plus des monstres meurent, plus
 | MMV-11 | Liche Suprême | Épique | Sur 11 | +5 Sang ; ressuscite un Mort-Vivant du cimetière |
 | MMV-12 | Seigneur des Morts | Épique | Sur 2 | +8 Sang ; tous vos Mort-Vivants sacrifiés ce tour reviennent en jeu |
 | MMV-13 | Spectre Éternel | Épique | Sur 12 | +8 Sang ; impossible à sacrifier ce tour |
-| MMV-14 | Nécromancion Ultime | Épique | Sur 4 | +3 Sang par monstre dans le cimetière (le vôtre) |
+| MMV-14 | Nécromancion Ultime | Épique | Sur 11 | +4 Sang ; +1 Sang par monstre dans votre cimetière |
 
 ---
 
@@ -227,20 +253,20 @@ Les Élémentaires jouent sur la parité du lancer. Imprévisibles mais régulie
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
 | ME-05 | Golem de Pierre | Rare | Sur impair | +3 Sang |
-| ME-06 | Tempête Vivante | Rare | Sur pair | +2 Sang par Élémentaire recruté |
+| ME-06 | Tempête Vivante | Rare | Sur pair | +2 Sang par Élémentaire recruté (max +6) |
 | ME-07 | Torrent Déchaîné | Rare | Sur 4 | +4 Sang |
 | ME-08 | Brasier Ambulant | Rare | Sur 10 | +4 Sang |
-| ME-09 | Titan de Boue | Rare | Sur impair | +1 Sang par monstre recruté (tous archétypes) |
+| ME-09 | Titan de Boue | Rare | Sur impair | +1 Sang par Élémentaire recruté (max +4) |
 | ME-10 | Cyclone Primordial | Rare | Sur 3 ou 11 | +5 Sang |
 
 ### Épiques
 
 | ID | Nom | Rareté | Déclencheur | Effet |
 |---|---|---|---|---|
-| ME-11 | Élémentaire Suprême | Épique | Sur pair ET impair (tout lancer) | +2 Sang |
+| ME-11 | Élémentaire Suprême | Épique | Sur 2 ou 12 | +6 Sang |
 | ME-12 | Nœud des Éléments | Épique | Sur 2 | +8 Sang ; change la parité du prochain lancer à volonté |
 | ME-13 | Fracture Tellurique | Épique | Sur 12 | +8 Sang ; tous les adversaires perdent 1 Sang |
-| ME-14 | Œil de la Tempête | Épique | Sur impair | +3 Sang + active tous vos Élémentaires pairs ce tour |
+| ME-14 | Œil de la Tempête | Épique | Sur 3 | +5 Sang ; active tous vos Élémentaires ce tour |
 
 ---
 
